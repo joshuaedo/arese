@@ -4,7 +4,7 @@ The portfolio of Arese Sylvester, a Nigerian journalist, at [arese.joshuaedo.com
 
 I first built this site in August 2022, about three weeks after I started learning web development. This is the same site rebuilt in [Astro](https://astro.build): it looks the same, loads faster and works better on phones and tablets.
 
-The original code and the story behind it are here: **[read the original README](https://github.com/joshuaedo/aresesylvester#readme)**.
+The original code and the story behind it are here: **[read the original README](https://github.com/omgitsarese/aresesylvester#readme)**.
 
 ## Running it
 
