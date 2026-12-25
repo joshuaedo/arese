@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import photo from '../assets/arese-home.webp';
+---
+<Base title="Home" description="Arese Sylvester is a Nigerian journalist with a particular interest in minority issues and mental health.">
+  <div class="two home"><Image src={photo} alt="Arese Sylvester in a purple velvet top, in front of a wall of newspapers" widths={[480, 720, 1080]} sizes="(max-width:510px) calc(100vw - 36px),(max-width:767px) 45vw,38vw" quality={72} loading="eager" fetchpriority="high" /><div><p>Arese Sylvester is a Nigerian journalist with a particular interest in minority issues and mental health. She exists on the internet as @aresesylvester.</p><p>Her work has appeared in The Ayamba, Black Ballad, The Femme Mag, Refinery29, openDemocracy, Reader's Digest, AutoStraddle, and beyond. Learn more about Arese <a href="/about">here</a>.</p></div></div>
+</Base>

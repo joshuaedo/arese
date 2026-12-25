@@ -1,0 +1,42 @@
+---
+import '../styles/site.css';
+import social from '../data/social.json';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const links = [['/', 'Home'], ['/about', 'About'], ['/writing', 'Writing Clips'], ['/podcast', 'Podcast'], ['mailto:sylvesterarese@gmail.com', 'Contact'], ['/press', 'Press']];
+const rules = JSON.stringify({ prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title} - Arese Sylvester</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(here, Astro.site)} />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preload" href="/fonts/karla.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cousine.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="speculationrules" is:inline set:html={rules} />
+  </head>
+  <body>
+    <a class="skip" href="#m">Skip to content</a>
+    <header>
+      <a class="name" href="/">Arese Sylvester</a>
+      <button popovertarget="menu" aria-label="Menu"><i></i><i></i><i></i></button>
+    </header>
+    <div class="menu" id="menu" popover>
+      <button popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 18 18"><path d="M2 2l14 14M16 2L2 16"></path></svg></button>
+      <nav aria-label="Phone menu">{links.map(([h, t]) => <a href={h} aria-current={h === here ? 'page' : undefined}>{t}</a>)}</nav>
+      <div class="foot"><p class="soc">{social.map((s) => <a href={s.url} aria-label={s.label} set:html={s.svg} />)}</p><p class="copy">Copyright © All rights reserved.</p></div>
+    </div>
+    <aside>
+      <a class="name" href="/">Arese Sylvester</a>
+      <nav aria-label="Main">{links.map(([h, t]) => <a href={h} aria-current={h === here ? 'page' : undefined}>{t}</a>)}</nav>
+      <p class="soc">{social.map((s) => <a href={s.url} aria-label={s.label} set:html={s.svg} />)}</p><p class="copy">Copyright © All rights reserved.</p>
+    </aside>
+    <main id="m"><slot /></main>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+@font-face{font-family:Karla;src:url(/fonts/karla.woff2)format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Cousine;src:url(/fonts/cousine.woff2)format("woff2");font-weight:400;font-display:swap}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:#393c4b;font:14px/21px Karla,sans-serif;-webkit-font-smoothing:auto}
+a{color:#ff5441}
+a:focus-visible,button:focus-visible{outline:2px solid #ff5441;outline-offset:3px}
+img{display:block;width:100%;height:auto}
+p{line-height:23.8px;padding:7px 0;margin-bottom:14px}
+h1,h2{font-size:24px;line-height:1.4;margin-bottom:9.6px;font-weight:700}
+.name{font:700 26px/31.2px Cousine,monospace;color:#2e2e2e;text-decoration:none}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:9}
+nav a{display:block;color:inherit;text-decoration:none}
+nav a[aria-current]{color:#ff5441}
+.soc{display:flex;padding:0;margin:0}
+.soc a{color:inherit;display:block}
+.soc svg{display:block;fill:currentColor;overflow:visible}
+.copy{margin:0}
+aside{position:fixed;left:5.5%;top:100px;width:160px}
+aside .name{display:block}
+aside nav{margin-top:37px;justify-items:start;display:grid}
+aside nav a{padding:5px 3px;line-height:19.6px}
+aside .soc{margin-top:51px;padding-left:0}
+aside .soc a{width:20px;height:9px;padding:0 4px}
+aside .soc svg{width:12px;height:12px}
+aside .copy{font-size:10px;line-height:10px;padding:10px 0 0 3px;white-space:nowrap}
+main{margin-left:calc(5.5% + 200px + max(38px,(min(62.3%,1500px) - 1064px)/2));width:min(62.3% - 76px,1064px);padding:97px 0 40px}
+header{display:none}
+.menu{display:none}
+.two{display:grid;gap:36px;grid-template-columns:calc((100% + 36px)*2/3 - 36px) 1fr}
+.half{display:grid;gap:36px;grid-template-columns:1fr 1fr;margin-bottom:34px}
+.mid{text-align:center;display:flow-root}
+.voi img{width:auto;max-width:min(100%,375px)}
+.b1{margin:0 2px}
+.b2{margin:0 1px}
+.half h2{margin-bottom:10px}
+.half img{margin:auto}
+.clips{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 36px;margin-top:34px;text-align:center}
+.clips a{color:#ff5441;display:block}
+.clips span{display:block;color:#393c4b;line-height:23.8px;padding:7px 0;text-decoration:underline;text-decoration-color:#ff5441}
+.clips a{text-decoration:none}
+.clips li{overflow-wrap:break-word}
+.big{font-size:36px;margin:0}
+.news+.half{margin-top:34px}
+@media(min-width:768px) and (max-width:1023px){.clips{grid-template-columns:repeat(2,1fr);gap:16px 28px}
+main{width:calc(94.5% - 238px - 5.5%)}}
+@media(max-width:767px){aside{display:none}
+main{margin:0;width:auto;padding:109px 18px 36px}
+h1,h2{font-size:23.4px}
+.big{font-size:31.2px}
+header{display:block;position:absolute;inset:0 0 auto;height:73px}
+header .name{position:absolute;left:5.5%;top:21.5px;font-size:24px;line-height:28.8px}
+header button{position:absolute;right:calc(5.5% - 12px);top:14px;width:49px;height:45px;padding:14px 12px;border:0;background:none;cursor:pointer}
+header button i{display:block;height:2px;background:#ff5441;margin-bottom:5px}
+.menu{display:block;position:fixed;inset:0 0 0 auto;width:300px;height:100dvh;max-height:none;margin:0;border:0;padding:42px 20px;background:#fff;color:inherit;translate:100%;transition:translate .4s cubic-bezier(.77,0,.175,1),overlay .4s allow-discrete,display .4s allow-discrete}
+.menu:not(:popover-open){display:none}
+.menu:popover-open{translate:0}
+@starting-style{.menu:popover-open{translate:100%}}
+.menu::backdrop{background:#0000004d}
+.menu nav a{font-size:16px;line-height:16px;padding:5px 6px;width:221px}
+.menu>button{position:absolute;right:15px;top:14px;width:44px;height:44px;border:0;background:none;color:#ff5441;cursor:pointer}
+.menu>button svg{width:18px;stroke:currentColor;stroke-width:1.6;display:block;margin:auto}
+.foot{position:absolute;left:26px;bottom:16px}
+.foot .soc a{width:24px;height:21px;padding:1px 3px}
+.foot svg{width:17px;height:17px}
+.foot .copy{font-size:10px;line-height:21px;padding:0 0 25px}
+.two,.half{grid-template-columns:1fr;gap:12px}
+.two>div>:last-child,.half>div>:last-child{margin-bottom:0}
+.half{margin-bottom:71px}
+.mid+.half{margin-top:46px}
+.clips{grid-template-columns:1fr;gap:28px;margin-top:46px}}
+@media(min-width:511px) and (max-width:767px){.clips{grid-template-columns:1fr 1fr;gap:16px 24px}
+.home{grid-template-columns:1fr 1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){.menu{transition:none}}

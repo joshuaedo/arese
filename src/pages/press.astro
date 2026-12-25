@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import voice from '../assets/voice-of-islam.webp';
+import thred from '../assets/thred.webp';
+---
+<Base title="Press" description="Interviews with Arese Sylvester.">
+  <div class="mid news"><h2 class="big">In the News</h2><p>Arese gets interviewed on articles, podcasts and more.</p></div><div class="half"><div><h2><a href="https://www.stitcher.com/show/voice-of-islam/episode/breakfast-show-podcast-11-04-2022-double-standards-in-media-war-coverage-202237157">Double standards in media war coverage</a> — Voice of Islam: Breakfast Show Podcast</h2><p>"...he had to hang onto a moving train in order to leave the city he was in. When he said this, he was pretty calm so I think he had gotten some time to kind of process everything he'd been through, but when you think about it, that's very scary and so dangerous. So he did this dangerous thing to get to the border, and when he got there, he experienced even more racism. Officers cocked and pointed guns at him and other people who looked like him; pushed them back and had them kneeling and yelling. When you think about it, that's kind of reminiscent of the way criminals are treated, which isn't what my sources were, and that's very scary."</p></div><div class="voi"><Image src={voice} alt="Voice of Islam Radio logo" widths={[400, 800]} sizes="(max-width:767px) calc(100vw - 36px),28vw" quality={72} loading="eager" /></div></div><div class="half"><div><h2><a href="https://thred.com/culture/how-can-sleep-can-make-us-happier/">How can sleep make us happier?</a>&nbsp;— Thred</h2><p>"I sleep to avoid things and then wake up with those same things on my mind."</p></div><div><Image src={thred} alt="Collage of hands and alarm clocks on yellow" widths={[400, 800]} sizes="(max-width:767px) calc(100vw - 36px),28vw" quality={72} loading="eager" /></div></div>
+</Base>

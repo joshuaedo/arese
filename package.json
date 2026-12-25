@@ -1,0 +1,9 @@
+{
+  "name": "arese-sylvester",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": { "astro": "^7.5.0", "sharp": "^0.35.0" }
+}

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import clips from '../data/clips.json';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/clips/*.webp', { eager: true });
+const sizes = '(max-width:510px) calc(100vw - 36px),(max-width:767px) 45vw,(max-width:1023px) 26vw,14vw';
+---
+<Base title="Writing Clips" description="Articles by Arese Sylvester on lifestyle, race, sexuality and education.">
+  <div class="mid"><h2>I write women-focused content on lifestyle, race, sexuality and education.</h2><p>As seen in <i>Insider</i>, <i>Refinery29</i>, <i>Black Ballad</i>,&nbsp;<i>openDemocracy</i>, <i>Femme Mag</i>&nbsp; and more.</p></div><ul class="clips">{clips.map((c, i) => <li><a href={c.url}><Image src={files[`../assets/clips/${c.picture}.webp`].default} alt="" widths={[360, 720]} sizes={sizes} quality={72} loading={i < 4 ? 'eager' : 'lazy'} /><span>{c.title}</span></a></li>)}</ul><p class="mid" style="margin-top:28px">For more of Arese's work, click <a href="http://aresesylvester.contently.com/">here.</a></p>
+</Base>
