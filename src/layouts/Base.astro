@@ -3,7 +3,7 @@ import '../styles/site.css';
 import social from '../data/social.json';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
-const here = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const here = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const links = [['/', 'Home'], ['/about', 'About'], ['/writing', 'Writing Clips'], ['/podcast', 'Podcast'], ['mailto:sylvesterarese@gmail.com', 'Contact'], ['/press', 'Press']];
 const rules = JSON.stringify({ prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] });
 ---
